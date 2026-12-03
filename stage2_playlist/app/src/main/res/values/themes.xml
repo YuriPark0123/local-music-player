@@ -1,0 +1,7 @@
+<resources>
+    <color name="bg">#111315</color>
+    <color name="ic_bg">#1A1D20</color>
+    <style name="Theme.LocalMusic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+</resources>

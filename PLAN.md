@@ -32,7 +32,7 @@
 - 백그라운드 재생 + 알림 컨트롤, 이어폰 분리 시 일시정지
 - 하단 미니 플레이어 ↔ 재생 화면
 
-### 2단계
+### 2단계 — 구현 완료, 폰 테스트 대기
 - 커스텀 플레이리스트: 생성, 이름 변경, 삭제
 - 곡 추가(여러 곡 선택), 곡 삭제, 드래그로 순서 변경
 - 플레이리스트 안에서도 같은 정렬 옵션 + "사용자 지정 순서"
@@ -49,11 +49,13 @@
 - `PlaylistSong` (Room): playlistId, songId, position
 
 ## 빌드 · 설치
-- 빌드: `export ANDROID_HOME=/opt/android-sdk; ./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk` (디버그 키 서명, 약 2 MB)
-- 최신 설치 파일은 `dist/LocalMusic-<버전>.apk` 에 복사해 둔다
+- 저장소: github.com/YuriPark0123/local-music-player (비공개). 단계마다 `stageN_<이름>/` 폴더에 그 단계까지의 전체 프로젝트를 둔다 (stage1_basic, stage2_playlist …)
+- 빌드: 해당 단계 폴더에서 `export ANDROID_HOME=/opt/android-sdk; ./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk` (디버그 키 서명)
+- 설치 파일은 `stageN_<이름>/apk/LocalMusic-<버전>.apk` 로 함께 올린다
 - APK를 폰으로 옮겨 설치(출처를 알 수 없는 앱 허용), 또는 같은 PC에 폰을 USB 연결해 `adb install`
 
 ## 주의사항
+- 단계 폴더는 서로 독립된 프로젝트이며 패키지명이 같아서, 새 단계 APK를 설치하면 이전 단계를 덮어쓰고 데이터(설정·플레이리스트)는 유지된다.
 - 서버에 GPU 에뮬레이터를 따로 두지 않으므로 실제 동작 확인은 사용자 폰에서 진행한다.
-- 곡 식별은 MediaStore id 기준이라, 파일을 옮기거나 이름을 바꾸면 플레이리스트에서 빠질 수 있다 → 경로 기반으로 재매칭하는 보정 로직을 2단계에 포함.
+- 곡 식별은 MediaStore id 기준이라, 파일을 옮기거나 이름을 바꾸면 플레이리스트에서 빠질 수 있다 → 2단계에서 "폴더/파일명" 보조 키로 다시 찾도록 했다. 파일 이름까지 바뀌면 찾지 못하고 "찾을 수 없는 파일"로 숨겨진다.
 - "시간 순"은 파일의 수정한 날짜(`DATE_MODIFIED`) 기준으로 해석했다. 추가된 날짜(`DATE_ADDED`)가 더 맞으면 기준만 바꾸면 된다.

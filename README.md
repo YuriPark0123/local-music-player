@@ -10,10 +10,11 @@
 | 폴더 | 내용 |
 |---|---|
 | [stage1_basic](stage1_basic) | 파일 목록, 정렬(이름/날짜/크기/재생 시간 × 오름·내림), 재생 컨트롤, 반복(끔/전체/한 곡), 셔플, 백그라운드 재생 |
+| [stage2_playlist](stage2_playlist) | 1단계 + 플레이리스트 생성·이름 변경·삭제, 여러 곡 선택해 추가, 곡 빼기(실행 취소), 끌어서 순서 변경, 플레이리스트별 정렬 |
 
 ## 빌드
 ```bash
-cd stage1_basic
+cd stage2_playlist   # 최신 단계
 echo "sdk.dir=/path/to/android-sdk" > local.properties
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
 ```
